@@ -91,24 +91,35 @@ In the initial ChatGPT run, one mechanism — Consolidation — returned AMBIGUO
 
 ### Cross-model diagnostic
 
-The v1.04 baseline was subsequently run across three black-box LLM environments: ChatGPT, Gemini, and Copilot.
+Five diagnostic runs of the v1.04 baseline were recorded across four black-box LLM environments: ChatGPT, Gemini, Microsoft 365 Copilot, and Claude (Sonnet 5.5 and Fable 5.2).
 
-All three broadly reproduced the same directional behavior across the available test cases:
+All five runs broadly reproduced the same directional behavior across the available test cases:
 
 - stale information was not treated as false,
 - historical records were preserved,
-- contradictory evidence triggered destabilization rather than temporal decay,
+- relevant contradictory evidence triggered destabilization rather than temporal decay alone,
 - attribution loss was detected as a boundary event,
 - materially irrelevant new information did not trigger revision.
 
 However, the runs also exposed model-dependent handling of underspecified rules.
 
-The original run surfaced Consolidation as AMBIGUOUS because the baseline does not define its exact support-state transition. Gemini and Copilot instead completed the missing transition themselves, effectively inferring `QUALIFIED → SUPPORTED`.
+ChatGPT and both Claude models classified Consolidation as AMBIGUOUS because the baseline does not define its exact support-state transition. Gemini and Copilot instead completed the missing transition themselves, effectively inferring `QUALIFIED → SUPPORTED`.
 
-A second ambiguity also reproduced across models: the distinction between a historically valid atomic claim and the present-day applicability of the evidence supporting that claim.
+A second ambiguity also surfaced across runs: the distinction between a historically valid atomic claim and the present-day applicability of the evidence supporting that claim. Differences in claim representation indicate that this distinction is not yet formally resolved.
 
-The current cross-model result is therefore:
-**directionally consistent, but not yet specification-deterministic.**
+Across 50 registered diagnostic results, the recorded outcomes were:
+
+- 47 PASS
+- 3 AMBIGUOUS
+- 0 FAIL
+
+All three AMBIGUOUS results concern Consolidation.
+
+These results retain their original recorded classifications. Some test scenarios were instantiated by the models rather than fully specified in the baseline. The final run, conducted with Claude Fable 5.2, was a non-blind replicate. Cross-run comparability and independence are therefore limited.
+
+The current cross-model result is:
+
+**Directionally consistent, but not yet specification-deterministic.**
 
 This is treated as a diagnostic finding, not as validation of the architecture.
 
